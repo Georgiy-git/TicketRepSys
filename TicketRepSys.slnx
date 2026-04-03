@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TicketRepSys.vcxproj" Id="01edc751-43fa-4af0-931d-c5fd9f2142e1" />
+</Solution>

@@ -1,0 +1,5 @@
+x64
+TicketRepSys
+.vs
+sqlite3.h
+sqlite3.c
