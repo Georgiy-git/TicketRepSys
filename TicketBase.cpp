@@ -43,6 +43,26 @@ void TicketBase::syncWithFilesystem()
             tickets.push_back(newTicket);
         }
     }
+
+    std::vector<std::string> not_exist_files;
+    for (auto it = tickets.begin(); it != tickets.end(); ++it) {
+        bool file_exist = false;
+        for (const auto& entry : std::filesystem::directory_iterator(path)) {
+            if ((*it).get()->filename == entry.path().stem().string()) {
+                file_exist = true;
+                break;
+            }
+        }
+        if (!file_exist) {
+            std::string sql = "DELETE FROM Tickets WHERE filename='" + (*it).get()->filename + "';";
+            not_exist_files.push_back((*it).get()->filename);
+        }
+    }
+
+    for (auto& filename : not_exist_files) {
+        tickets.erase(std::find_if(tickets.begin(), tickets.end(), 
+            [&filename](std::shared_ptr<Ticket> ticket) { return ticket.get()->filename == filename; }));
+    }
 }
 
 Ticket* TicketBase::nextTicket()

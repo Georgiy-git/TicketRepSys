@@ -3,3 +3,8 @@ TicketRepSys
 .vs
 sqlite3.h
 sqlite3.c
+TicketRepSys.aps
+TicketRepSys.db-journal
+TicketRepSys.rc
+booklet.ico
+resource.h
